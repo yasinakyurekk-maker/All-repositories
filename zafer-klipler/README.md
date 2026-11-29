@@ -2,6 +2,11 @@
 
 Günlük olarak otomatik hazırlanan klipler ve alıntı kartları. Hiçbiri otomatik paylaşılmaz.
 
+## 2026-11-29
+- [1000_NOT.txt](gunluk/2026-11-29/1000_NOT.txt)
+- [alinti_1_siyasi-hamleleri-psikolojik-hareket-unsu.jpg](gunluk/2026-11-29/alinti_1_siyasi-hamleleri-psikolojik-hareket-unsu.jpg)
+- [alinti_1_siyasi-hamleleri-psikolojik-hareket-unsu.txt](gunluk/2026-11-29/alinti_1_siyasi-hamleleri-psikolojik-hareket-unsu.txt)
+
 ## 2026-11-28
 - [1000_NOT.txt](gunluk/2026-11-28/1000_NOT.txt)
 - [1200_NOT.txt](gunluk/2026-11-28/1200_NOT.txt)

@@ -929,7 +929,10 @@ function metinSayfasi(ad) {
   const p = C.sayfalar[ad] || {};
   meta(p.baslik || "");
   // {EPOSTA}: Yönetim > Site içeriği > İletişim bölümündeki e-posta adresi.
-  const metin = String(p.metin || "").replace(/\{EPOSTA\}/g, (C.iletisim && C.iletisim.eposta) || "iletişim e-posta adresimiz");
+  // {TELEFON}: Site içeriği > İletişim'deki telefon; boşsa o satır gösterilmez.
+  const il = C.iletisim || {}, tel = String(il.telefon || "").trim();
+  const metin = String(p.metin || "").replace(/\{EPOSTA\}/g, il.eposta || "iletişim e-posta adresimiz")
+    .split("\n").filter(s => tel || !s.includes("{TELEFON}")).join("\n").replace(/\{TELEFON\}/g, tel);
   sayfa(`<div class="kap dar metin"><h1 style="font-size:36px;font-weight:900;margin-bottom:16px">${esc(p.baslik || "")}</h1>${metinHtml(metin)}</div>`);
 }
 

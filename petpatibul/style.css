@@ -391,3 +391,16 @@ details>summary.btn::-webkit-details-marker{display:none}
 .magaza-satir{color:var(--yazi);text-decoration:none}
 .magaza-satir:hover b{color:var(--ana)}
 .petshop-logo-kucuk{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--ana-acik);color:var(--ana)}
+
+/* yasal bilgiler ve kart logoları (alt bilgi) */
+.alt-yasal{border-top:1px solid rgba(255,255,255,.12);padding-block:20px 28px;display:flex;flex-direction:column;gap:14px;font-size:13px}
+.yasal-linkler{display:flex;flex-wrap:wrap;gap:8px 20px}
+.yasal-linkler a,.alt-yasal .sirket a{color:#DCE3E0}
+.alt-yasal .sirket{margin:0;opacity:.8;line-height:1.6}
+.odeme-logolari{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.kart-logo{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:5px;background:#fff;font-weight:800;font-size:14px;line-height:1}
+.kart-logo.visa{color:#1A1F71;font-style:italic;letter-spacing:.5px}
+.kart-logo.mc span{color:#222;font-size:11px;font-weight:700}
+.kart-logo.troy{color:#00A0A8;font-size:16px;letter-spacing:.3px}
+.odeme-logolari .guvenli{opacity:.85}
+.kdv{font-size:12px;font-weight:400;color:var(--yazi2);margin-left:6px}

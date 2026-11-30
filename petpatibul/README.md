@@ -105,3 +105,4 @@ Hukuki durum netleşince `config.js` içinde `BAGIS_AKTIF: true` yapın. Bağı�
   (DNS kayıtları artık Vercel > Domains üzerinden yönetilir; Natro'nun ücretli DNS servisine gerek yok).
   Geri almak için Natro > petpatibul.com > DNS Değiştir: `ns1.natrohost.com`, `ns2.natrohost.com`.
 - Supabase > Authentication > URL Configuration: Site URL `https://www.petpatibul.com`; Redirect URL'ler `https://www.petpatibul.com/**`, `https://petpatibul.com/**`, `https://petpatibul.vercel.app/**`.
+- Yasal sayfalar (mesafeli satış, ön bilgilendirme, iptal/iade, iletişim) `icerik.js` içinde. Metinlerdeki `{TELEFON}` ve alt bilgideki telefon, Yönetim > Site içeriği > İletişim bölümündeki telefondan alınır; boşsa `app.js` içindeki `SIRKET_TELEFON` gösterilir.

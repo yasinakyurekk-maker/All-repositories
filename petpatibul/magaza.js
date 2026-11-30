@@ -115,7 +115,7 @@ function urunKart(u) {
     <div class="kart-govde">
       <span class="kart-yer">${esc(u.marka || URUN_KAT[u.kategori])} · ${esc(URUN_TUR[u.tur])}</span>
       <a class="urun-ad" href="/urun/${u.id}">${esc(u.ad)}</a>
-      <div class="fiyat-satir"><b>${tl(u.fiyat)}</b>${indirim ? `<s>${tl(u.eski_fiyat)}</s>` : ""}</div>
+      <div class="fiyat-satir"><b>${tl(u.fiyat)}</b>${indirim ? `<s>${tl(u.eski_fiyat)}</s>` : ""}<small class="kdv">KDV dahil</small></div>
       ${saticiBul(u.satici_id) ? `<a class="satici-ad" href="/petshop/${u.satici_id}">${esc(saticiBul(u.satici_id).magaza_adi)}</a>` : ""}
       <button type="button" class="btn btn-kucuk${yok ? "" : " btn-ana"}" ${yok ? "disabled" : `data-sepete="${u.id}"`}>${yok ? "Stokta yok" : "Sepete ekle"}</button>
     </div>
@@ -191,7 +191,7 @@ async function urunSayfasi(id) {
       <aside class="detay-sag kutu form">
         <span class="kart-yer">${esc(u.marka || "")}${u.marka ? " · " : ""}${esc(URUN_KAT[u.kategori])} · ${esc(URUN_TUR[u.tur])}</span>
         <h1 style="font-size:clamp(26px,3.4vw,32px);font-weight:900">${esc(u.ad)}</h1>
-        <div class="fiyat-satir" style="font-size:28px"><b>${tl(u.fiyat)}</b>${indirim ? `<s style="font-size:18px">${tl(u.eski_fiyat)}</s>` : ""}</div>
+        <div class="fiyat-satir" style="font-size:28px"><b>${tl(u.fiyat)}</b>${indirim ? `<s style="font-size:18px">${tl(u.eski_fiyat)}</s>` : ""}<small class="kdv">KDV dahil</small></div>
         <p class="bilgi">${yok ? "Bu ürün şu an stokta yok." : u.stok < 10 ? `Stokta son ${u.stok} adet.` : "Stokta var. 1-3 iş günü içinde kargoda."}</p>
         ${yok ? "" : `<label class="alan">Adet<input id="urun-adet" type="number" min="1" max="${Math.min(99, u.stok)}" value="1" inputmode="numeric" style="max-width:120px"></label>
           <button type="button" class="btn btn-ana" data-sepete="${u.id}" data-adetli="1">Sepete ekle</button>
@@ -217,7 +217,7 @@ function ozetHtml(t, satirlar) {
     : (satirlar ? satirlar.map(kalem).join("") : "")}
     <div class="ozet-satir"><span>Ara toplam</span><span>${tl(t.ara)}</span></div>
     <div class="ozet-satir"><span>Kargo${cok ? " (toplam)" : ""}</span><span>${t.kargo ? tl(t.kargo) : "Bedava"}</span></div>
-    <div class="ozet-satir toplam"><span>Toplam</span><span>${tl(t.toplam)}</span></div>
+    <div class="ozet-satir toplam"><span>Toplam <small class="kdv">KDV dahil</small></span><span>${tl(t.toplam)}</span></div>
     ${!cok && t.kargo && eksik > 0 ? `<p class="bilgi">${tl(eksik)} daha ekle, kargo bedava olsun.</p>` : ""}
   </div>`;
 }
@@ -274,7 +274,7 @@ async function siparisSayfasi() {
             <label class="alan">İlçe<input name="ilce" required maxlength="60"></label>
           </div>
           <label class="alan">Açık adres<textarea name="adres" required maxlength="300" rows="3" autocomplete="street-address" placeholder="Mahalle, sokak, bina ve daire no"></textarea></label>
-          <label class="onay" style="align-items:flex-start"><input type="checkbox" required style="margin-top:2px"> <span style="font-size:14px;color:var(--yazi2)"><a href="/kullanim-kosullari" target="_blank">Mesafeli satış sözleşmesini ve ön bilgilendirme formunu</a> okudum, kabul ediyorum.</span></label>
+          <label class="onay" style="align-items:flex-start"><input type="checkbox" required style="margin-top:2px"> <span style="font-size:14px;color:var(--yazi2)"><a href="/on-bilgilendirme" target="_blank">Ön bilgilendirme formunu</a>, <a href="/mesafeli-satis" target="_blank">mesafeli satış sözleşmesini</a> ve <a href="/iptal-iade" target="_blank">iptal ve iade koşullarını</a> okudum, kabul ediyorum.</span></label>
           ${A.ODEME_AKTIF ? `<button class="btn btn-ana" type="submit">${tl(t.toplam)} öde</button>` : `<p class="uyari">Online ödeme çok yakında açılacak.</p>`}
           <div class="mesaj" role="status"></div>
           <p class="bilgi">Ödeme PayTR güvenli ödeme sayfasında yapılır. Kart bilgilerin bize ulaşmaz.${t.gruplar.length > 1 ? " Tek ödeme yaparsın; siparişin satıcılara ayrı ayrı iletilir." : ""}</p>

@@ -173,7 +173,7 @@ const ROTALAR = [
   [/^\/hesabim$/, hesabimSayfasi],
   [/^\/one-cikar\/([0-9a-f-]{36})$/, oneCikarSayfasi],
   [/^\/odeme\/(basarili|hata)$/, odemeSonucSayfasi],
-  [/^\/(hakkimizda|sss|kvkk|kullanim-kosullari)$/, metinSayfasi],
+  [/^\/(hakkimizda|sss|kvkk|kullanim-kosullari|mesafeli-satis|on-bilgilendirme|iptal-iade|iletisim)$/, metinSayfasi],
 ];
 let yonlendirmeNo = 0;
 async function yonlendir() {
@@ -868,7 +868,7 @@ async function oneCikarSayfasi(id) {
     ${!A.ODEME_AKTIF ? `<div class="kutu bos-durum"><h2>Online ödeme çok yakında</h2><p>Öne çıkarma paketleri kısa süre içinde satın alınabilecek.</p></div>` : `
     <form class="kutu form" id="odeme-form">
       <fieldset><legend>Paket seç</legend><div class="paketler">
-        ${(paketler || []).map((p, n) => `<label class="paket"><input type="radio" name="paket" value="${esc(p.kod)}"${n === 0 ? " checked" : ""} required><b>${esc(p.ad)}</b><span class="fiyat">${tl(p.fiyat)}</span><span class="bilgi">${p.gun} gün boyunca en üstte</span></label>`).join("")}
+        ${(paketler || []).map((p, n) => `<label class="paket"><input type="radio" name="paket" value="${esc(p.kod)}"${n === 0 ? " checked" : ""} required><b>${esc(p.ad)}</b><span class="fiyat">${tl(p.fiyat)} <small style="font-size:12px;font-weight:400">KDV dahil</small></span><span class="bilgi">${p.gun} gün boyunca en üstte</span></label>`).join("")}
       </div></fieldset>
       <p class="bilgi">Fatura ve ödeme için bilgilerin:</p>
       <div class="form-izgara">
@@ -876,7 +876,7 @@ async function oneCikarSayfasi(id) {
         <label class="alan">Telefon<input name="telefon" type="tel" required minlength="10" maxlength="20" autocomplete="tel"></label>
       </div>
       <label class="alan">Adres<input name="adres" required maxlength="200" autocomplete="street-address"></label>
-      <label class="onay" style="align-items:flex-start"><input type="checkbox" required style="margin-top:2px"> <span style="font-size:14px;color:var(--yazi2)"><a href="/kullanim-kosullari" target="_blank">Mesafeli satış ve kullanım koşullarını</a> okudum, kabul ediyorum.</span></label>
+      <label class="onay" style="align-items:flex-start"><input type="checkbox" required style="margin-top:2px"> <span style="font-size:14px;color:var(--yazi2)"><a href="/on-bilgilendirme" target="_blank">Ön bilgilendirme formunu</a>, <a href="/mesafeli-satis" target="_blank">mesafeli satış sözleşmesini</a> ve <a href="/iptal-iade" target="_blank">iptal ve iade koşullarını</a> okudum, kabul ediyorum.</span></label>
       <button class="btn btn-ana" type="submit">Ödemeye geç</button>
       <div class="mesaj" role="status"></div>
       <p class="bilgi">Ödeme PayTR güvenli ödeme sayfasında yapılır. Kart bilgilerin bize ulaşmaz.</p>

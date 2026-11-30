@@ -8,7 +8,7 @@ const SITE_ADRESLERI = [
   ["/", "Ana sayfa"], ["/sahiplendirme", "Tüm sahiplendirme ilanları"], ["/kedi-sahiplendirme", "Kedi ilanları"], ["/kopek-sahiplendirme", "Köpek ilanları"],
   ["/kus-sahiplendirme", "Kuş ilanları"], ["/diger-sahiplendirme", "Diğer hayvan ilanları"], ["/kayip-ilanlari", "Kayıp ilanları"], ["/bulunan-ilanlari", "Bulunan ilanları"],
   ["/ilan-ver", "İlan ver"], ["/ilan-ver?kategori=kayip", "Kayıp ilanı ver"], ["/ilan-ver?kategori=bulunan", "Bulunan ilanı ver"], ["/magaza", "Mağaza"], ["/sepet", "Sepet"],
-  ["/hakkimizda", "Hakkımızda"], ["/sss", "Sıkça sorulan sorular"], ["/kvkk", "KVKK"], ["/kullanim-kosullari", "Kullanım koşulları"], ["/giris", "Giriş yap"], ["/hesabim", "Hesabım"],
+  ["/hakkimizda", "Hakkımızda"], ["/sss", "Sıkça sorulan sorular"], ["/kvkk", "KVKK"], ["/kullanim-kosullari", "Kullanım koşulları"], ["/mesafeli-satis", "Mesafeli satış sözleşmesi"], ["/on-bilgilendirme", "Ön bilgilendirme formu"], ["/iptal-iade", "İptal ve iade koşulları"], ["/iletisim", "İletişim"], ["/giris", "Giriş yap"], ["/hesabim", "Hesabım"],
 ];
 
 // Alan türleri: yazi, uzun, link, gorsel, onay, sayi, renk, secim, liste
@@ -125,12 +125,16 @@ const IE_BOLUMLER = [
       { k: "youtube", t: "link", a: "YouTube adresi" },
       { k: "tiktok", t: "link", a: "TikTok adresi" },
     ] },
-  { k: "sayfalar", ad: "Sayfalar", aciklama: "Hakkımızda, SSS, KVKK ve Kullanım koşulları sayfalarının yazıları. Boş bir satır yeni paragraf başlatır. \"## \" ile başlayan satır ara başlık olur.",
+  { k: "sayfalar", ad: "Sayfalar", aciklama: "Hakkımızda, SSS, KVKK, kullanım koşulları, mesafeli satış, ön bilgilendirme, iptal ve iade ve iletişim sayfalarının yazıları. Boş bir satır yeni paragraf başlatır. \"## \" ile başlayan satır ara başlık olur.",
     alanlar: [
       { k: "hakkimizda.baslik", t: "yazi", a: "Hakkımızda: başlık" }, { k: "hakkimizda.metin", t: "uzun", a: "Hakkımızda: metin", satir: 8 },
       { k: "sss.baslik", t: "yazi", a: "SSS: başlık" }, { k: "sss.metin", t: "uzun", a: "SSS: metin", satir: 14 },
       { k: "kvkk.baslik", t: "yazi", a: "KVKK: başlık" }, { k: "kvkk.metin", t: "uzun", a: "KVKK: metin", satir: 10 },
       { k: "kullanim-kosullari.baslik", t: "yazi", a: "Kullanım koşulları: başlık" }, { k: "kullanim-kosullari.metin", t: "uzun", a: "Kullanım koşulları: metin", satir: 10 },
+      { k: "mesafeli-satis.baslik", t: "yazi", a: "Mesafeli satış: başlık" }, { k: "mesafeli-satis.metin", t: "uzun", a: "Mesafeli satış: metin", satir: 12 },
+      { k: "on-bilgilendirme.baslik", t: "yazi", a: "Ön bilgilendirme: başlık" }, { k: "on-bilgilendirme.metin", t: "uzun", a: "Ön bilgilendirme: metin", satir: 10 },
+      { k: "iptal-iade.baslik", t: "yazi", a: "İptal ve iade: başlık" }, { k: "iptal-iade.metin", t: "uzun", a: "İptal ve iade: metin", satir: 10 },
+      { k: "iletisim.baslik", t: "yazi", a: "İletişim: başlık" }, { k: "iletisim.metin", t: "uzun", a: "İletişim: metin", satir: 8 },
     ] },
   { k: "genel", ad: "Logo, renk ve başlık", aciklama: "Sitenin logosu, ana rengi ve Google'da görünen başlığı.",
     alanlar: [

@@ -9,6 +9,8 @@ const CINS = { disi: "Dişi", erkek: "Erkek", bilinmiyor: "Cinsiyeti bilinmiyor"
 const KAT = { sahiplendirme: "Sahiplendirme", kayip: "Kayıp", bulunan: "Bulunan" };
 // Kayıtta kullanıcının hangi aydınlatma metnini okuduğu saklanır (auth.users.raw_user_meta_data). Metin değişince güncelleyin.
 const KVKK_SURUM = "2026-11-30";
+// Yasal sayfalarda ve alt bilgide, panelde telefon girilmemişse gösterilen şirket telefonu.
+const SIRKET_TELEFON = "0554 507 85 21";
 const ILAN_DURUM = { bekliyor: "Onay bekliyor", yayinda: "Yayında", reddedildi: "Reddedildi", sahiplendi: "Sahiplendi", kaldirildi: "Kaldırıldı" };
 const BASVURU_DURUM = { yeni: "Yeni", kabul: "Kabul edildi", red: "Reddedildi" };
 const ODEME_DURUM = { bekliyor: "Bekliyor", odendi: "Ödendi", basarisiz: "Başarısız" };
@@ -929,8 +931,8 @@ function metinSayfasi(ad) {
   const p = C.sayfalar[ad] || {};
   meta(p.baslik || "");
   // {EPOSTA}: Yönetim > Site içeriği > İletişim bölümündeki e-posta adresi.
-  // {TELEFON}: Site içeriği > İletişim'deki telefon; boşsa o satır gösterilmez.
-  const il = C.iletisim || {}, tel = String(il.telefon || "").trim();
+  // {TELEFON}: Site içeriği > İletişim'deki telefon; boşsa şirket telefonu.
+  const il = C.iletisim || {}, tel = String(il.telefon || SIRKET_TELEFON).trim();
   const metin = String(p.metin || "").replace(/\{EPOSTA\}/g, il.eposta || "iletişim e-posta adresimiz")
     .split("\n").filter(s => tel || !s.includes("{TELEFON}")).join("\n").replace(/\{TELEFON\}/g, tel);
   sayfa(`<div class="kap dar metin"><h1 style="font-size:36px;font-weight:900;margin-bottom:16px">${esc(p.baslik || "")}</h1>${metinHtml(metin)}</div>`);

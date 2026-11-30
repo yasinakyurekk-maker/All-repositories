@@ -210,6 +210,6 @@ function kabukCiz() {
     ai.hidden = !(satir || sosyal);
   }
   const yt = $("#yasal-tel");
-  if (yt) { const tel = String(il.telefon || "").trim(); yt.hidden = !tel; const a = $("a", yt); a.textContent = tel; a.href = "tel:" + tel.replace(/[^\d+]/g, ""); }
+  if (yt) { const tel = String(il.telefon || SIRKET_TELEFON).trim(); yt.hidden = !tel; const a = $("a", yt); a.textContent = tel; a.href = "tel:" + tel.replace(/[^\d+]/g, ""); }
   const t = $("#alt-telif"); if (t) { t.textContent = m.telif || ""; t.hidden = !m.telif; }
 }

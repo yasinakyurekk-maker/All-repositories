@@ -7,6 +7,8 @@ const TUR_COGUL = { kedi: "kediler", kopek: "köpekler", kus: "kuşlar", diger: 
 const YAS = { ay0_3: "0-3 aylık", ay3_6: "3-6 aylık", ay6_9: "6-9 aylık", ay9_12: "9-12 aylık", yas1: "1 yaş+" };
 const CINS = { disi: "Dişi", erkek: "Erkek", bilinmiyor: "Cinsiyeti bilinmiyor" };
 const KAT = { sahiplendirme: "Sahiplendirme", kayip: "Kayıp", bulunan: "Bulunan" };
+// Kayıtta kullanıcının hangi aydınlatma metnini okuduğu saklanır (auth.users.raw_user_meta_data). Metin değişince güncelleyin.
+const KVKK_SURUM = "2026-11-30";
 const ILAN_DURUM = { bekliyor: "Onay bekliyor", yayinda: "Yayında", reddedildi: "Reddedildi", sahiplendi: "Sahiplendi", kaldirildi: "Kaldırıldı" };
 const BASVURU_DURUM = { yeni: "Yeni", kabul: "Kabul edildi", red: "Reddedildi" };
 const ODEME_DURUM = { bekliyor: "Bekliyor", odendi: "Ödendi", basarisiz: "Başarısız" };
@@ -614,7 +616,7 @@ async function girisSayfasi() {
     <form class="form" id="g-form">
       <label class="alan" id="g-email-alan">E-posta<input name="email" type="email" autocomplete="email" required></label>
       <label class="alan">Şifre<input name="sifre" type="password" minlength="6" required id="g-sifre"><small id="g-sifre-not">En az 6 karakter.</small></label>
-      <label class="onay" id="g-kvkk" style="align-items:flex-start"><input type="checkbox" style="margin-top:2px"> <span style="font-size:14px;color:var(--yazi2)"><a href="/kullanim-kosullari" target="_blank">Kullanım koşullarını</a> ve <a href="/kvkk" target="_blank">KVKK metnini</a> kabul ediyorum.</span></label>
+      <label class="onay" id="g-kvkk" style="align-items:flex-start"><input type="checkbox" style="margin-top:2px"> <span style="font-size:14px;color:var(--yazi2)"><a href="/kullanim-kosullari" target="_blank">Kullanım koşullarını</a> kabul ediyorum, <a href="/kvkk" target="_blank">KVKK aydınlatma metnini</a> okudum.</span></label>
       <button class="btn btn-ana" type="submit" id="g-btn"></button>
       <div class="mesaj" role="status" id="g-mesaj"></div>
       <button type="button" class="link-btn" id="g-unuttum">Şifremi unuttum</button>
@@ -651,7 +653,7 @@ async function girisSayfasi() {
         const { error } = await sb.auth.signInWithPassword({ email, password }); if (error) throw error;
         await oturumYukle(); git(hedef, true);
       } else if (mod === "kayit") {
-        const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + "/giris?devam=" + encodeURIComponent(hedef) } });
+        const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + "/giris?devam=" + encodeURIComponent(hedef), data: { kvkk_aydinlatma_okundu: new Date().toISOString(), kvkk_metin_surumu: KVKK_SURUM } } });
         if (error) throw error;
         if (data.session) { await oturumYukle(); git(hedef, true); }
         else mesaj(m, "E-postana bir onay bağlantısı gönderdik. Bağlantıya tıkladıktan sonra giriş yapabilirsin.");
@@ -926,7 +928,9 @@ async function odemeSonucSayfasi(sonuc) {
 function metinSayfasi(ad) {
   const p = C.sayfalar[ad] || {};
   meta(p.baslik || "");
-  sayfa(`<div class="kap dar metin"><h1 style="font-size:36px;font-weight:900;margin-bottom:16px">${esc(p.baslik || "")}</h1>${metinHtml(p.metin)}</div>`);
+  // {EPOSTA}: Yönetim > Site içeriği > İletişim bölümündeki e-posta adresi.
+  const metin = String(p.metin || "").replace(/\{EPOSTA\}/g, (C.iletisim && C.iletisim.eposta) || "iletişim e-posta adresimiz");
+  sayfa(`<div class="kap dar metin"><h1 style="font-size:36px;font-weight:900;margin-bottom:16px">${esc(p.baslik || "")}</h1>${metinHtml(metin)}</div>`);
 }
 
 // ---------- başlat ----------

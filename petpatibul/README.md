@@ -82,7 +82,7 @@ Hukuki durum netleşince `config.js` içinde `BAGIS_AKTIF: true` yapın. Bağı�
 | `vercel.json` | Tüm adreslerin siteye yönlenmesi |
 
 ## Yayın öncesi yapılacaklar
-- `/kvkk` ve `/kullanim-kosullari` sayfalarına bir hukukçunun hazırladığı metinleri ekleyin (`app.js` içinde `metinSayfasi`). Ücretli paket sattığınız için mesafeli satış sözleşmesi de gerekir.
+- `/kvkk` sayfasında şirket bilgileriyle doldurulmuş KVKK aydınlatma metni var (`icerik.js`, Yönetim > Site içeriği > Sayfalar). KVKK başvuruları için info@petpatibul.com adresi yazılı (metinde `{EPOSTA}` yazılırsa Site içeriği > İletişim bölümündeki e-posta gösterilir). Üye olan kişinin metni okuduğu tarih ve metin sürümü (`KVKK_SURUM`, `app.js`) kullanıcı kaydına eklenir. `/kullanim-kosullari` sayfasına bir hukukçunun hazırladığı kullanım koşullarını ve mesafeli satış sözleşmesini ekleyin.
 - Logo ve ana sayfadaki görseller için gerçek fotoğraflar ekleyin.
 
 ## Canlı kurulum (2026-11)

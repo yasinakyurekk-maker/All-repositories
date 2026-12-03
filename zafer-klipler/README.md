@@ -4,6 +4,7 @@ Günlük olarak otomatik hazırlanan klipler ve alıntı kartları. Hiçbiri oto
 
 ## 2026-12-03
 - [1200_NOT.txt](gunluk/2026-12-03/1200_NOT.txt)
+- [1700_NOT.txt](gunluk/2026-12-03/1700_NOT.txt)
 
 ## 2026-12-02
 - [1700_NOT.txt](gunluk/2026-12-02/1700_NOT.txt)

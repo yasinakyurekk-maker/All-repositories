@@ -2,6 +2,9 @@
 
 Günlük olarak otomatik hazırlanan klipler ve alıntı kartları. Hiçbiri otomatik paylaşılmaz.
 
+## 2026-12-07
+- [1700_NOT.txt](gunluk/2026-12-07/1700_NOT.txt)
+
 ## 2026-12-06
 - [1700_NOT.txt](gunluk/2026-12-06/1700_NOT.txt)
 

@@ -3,7 +3,12 @@
 Günlük olarak otomatik hazırlanan klipler ve alıntı kartları. Hiçbiri otomatik paylaşılmaz.
 
 ## 2026-12-12
+- [1000_NOT.txt](gunluk/2026-12-12/1000_NOT.txt)
 - [1700_NOT.txt](gunluk/2026-12-12/1700_NOT.txt)
+- [alinti_1_11-ayda-114-bin-912-esnaf-kepenk-kapatti.jpg](gunluk/2026-12-12/alinti_1_11-ayda-114-bin-912-esnaf-kepenk-kapatti.jpg)
+- [alinti_1_11-ayda-114-bin-912-esnaf-kepenk-kapatti.txt](gunluk/2026-12-12/alinti_1_11-ayda-114-bin-912-esnaf-kepenk-kapatti.txt)
+- [alinti_2_52-bin-tl-olmali.jpg](gunluk/2026-12-12/alinti_2_52-bin-tl-olmali.jpg)
+- [alinti_2_52-bin-tl-olmali.txt](gunluk/2026-12-12/alinti_2_52-bin-tl-olmali.txt)
 
 ## 2026-12-11
 - [1000_NOT.txt](gunluk/2026-12-11/1000_NOT.txt)
